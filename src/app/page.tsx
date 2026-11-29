@@ -5,6 +5,8 @@ import { FloatingHearts } from '@/components/FloatingHearts';
 import { Navbar, ScreenView } from '@/components/Navbar';
 import { PolaroidGallery } from '@/components/PolaroidGallery';
 import { LoveCounter } from '@/components/LoveCounter';
+import { CustomLetterBuilder } from '@/components/CustomLetterBuilder';
+import { HeartLanguagesAnimation } from '@/components/HeartLanguagesAnimation';
 import { MusicPlayer } from '@/components/MusicPlayer';
 import { Dashboard } from '@/components/Dashboard';
 import { DodgeButtonGame } from '@/components/games/DodgeButtonGame';
@@ -74,6 +76,12 @@ export default function Home() {
 
         {currentScreen === 'counter' && <LoveCounter />}
 
+        {currentScreen === 'letter-builder' && (
+          <CustomLetterBuilder recipientName={progress.recipientName} />
+        )}
+
+        {currentScreen === 'languages' && <HeartLanguagesAnimation />}
+
         {currentScreen === 'arcade' && (
           <Dashboard
             progress={progress}
@@ -116,7 +124,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="w-full text-center py-6 text-xs text-pink-800/70 font-medium relative z-10 border-t border-pink-100/60 bg-white/50 backdrop-blur-xs">
-        <p>Hecho con 💖 para ti mi Shany • Álbum de Recuerdos Inolvidables</p>
+        <p>Hecho con 💖 para ti mi Shany • Shariel Inolvidable</p>
       </footer>
     </div>
   );

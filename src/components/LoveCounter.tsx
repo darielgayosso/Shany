@@ -177,7 +177,7 @@ export function LoveCounter() {
           <span>Razones para Amarte</span>
         </div>
         <h3 className="text-2xl font-black text-gray-800 mb-2">
-          ¿Por qué te amo {albumData.recipientName}? 💕
+          Por qué te amo {albumData.recipientName}? 💕
         </h3>
         <p className="text-xs text-gray-500 mb-6">
           Razón #{currentReasonIndex + 1} de {albumData.loveReasons.length}
