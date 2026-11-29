@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Sparkles, Printer, Heart, RefreshCw, Copy, Check } from 'lucide-react';
+import { Download, Sparkles, Heart, Copy, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { sounds } from '@/lib/soundUtils';
 
@@ -10,26 +10,13 @@ interface CustomLetterBuilderProps {
   recipientName: string;
 }
 
-const TEMPLATES = [
-  {
-    title: 'Amor Eterno 💖',
-    body: `Mi amor hermoso,\n\nDesde que llegaste a mi vida cada segundo tiene más luz y alegría. No hay palabras suficientes para describir cuánto te amo, lo feliz que me haces y lo agradecido que estoy con la vida por tenerte a mi lado.\n\nEres mi hogar, mi refugio y mi persona favorita en todo el universo. Te elijo hoy, mañana y siempre.`,
-  },
-  {
-    title: 'Agradecimiento Dulce 🌸',
-    body: `Mi cielo,\n\nQuería escribirte esto para darte las gracias por ser tan especial, por tus abrazos cálidos que calman todo y por hacerme sonreír incluso en los días difíciles.\n\nTu dulzura y tu amor son el mejor regalo que podría desear. Te amo con todo mi corazón.`,
-  },
-  {
-    title: 'Mi Promesa Contigo ✨',
-    body: `Para el amor de mi vida,\n\nPrometo escucharte siempre, sostener tu mano en las buenas y en las malas, celebrar tus victorias y hacerte sonreír cada vez que lo necesites.\n\nContigo quiero construir miles de memorias más. Gracias por ser mi novia hermosa, te amo infinitamente.`,
-  },
-];
-
 export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps) {
   const [toName, setToName] = useState(recipientName || 'Shany');
   const [fromName, setFromName] = useState('Dariel');
   const [title, setTitle] = useState('Para mi persona favorita');
-  const [letterBody, setLetterBody] = useState(TEMPLATES[0].body);
+  const [letterBody, setLetterBody] = useState(
+    `Mi amor hermoso,\n\nDesde que llegaste a mi vida cada segundo tiene más luz y alegría. No hay palabras suficientes para describir cuánto te amo, lo feliz que me haces y lo agradecido que estoy con la vida por tenerte a mi lado.\n\nEres mi hogar, mi refugio y mi persona favorita en todo el universo. Te elijo hoy, mañana y siempre.`
+  );
   const [paperStyle, setPaperStyle] = useState<'vintage' | 'romantic' | 'minimal'>('romantic');
   const [copied, setCopied] = useState(false);
 
@@ -47,7 +34,27 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
     const printContents = printRef.current?.innerHTML;
     if (!printContents) return;
 
-    // Open print window styled for PDF / printer
+    // Window style based on paperStyle
+    let printBg = '#FFF0F5';
+    let printBorder = '4px double #F43F5E';
+    let printTextColor = '#881337';
+    let printHeadingColor = '#E11D48';
+    let printFont = "'Georgia', serif";
+
+    if (paperStyle === 'vintage') {
+      printBg = '#FBF2D5';
+      printBorder = '8px double #92400E';
+      printTextColor = '#451A03';
+      printHeadingColor = '#78350F';
+      printFont = "'Palatino Linotype', 'Book Antiqua', Palatino, serif";
+    } else if (paperStyle === 'minimal') {
+      printBg = '#FFFFFF';
+      printBorder = '1px solid #E2E8F0';
+      printTextColor = '#0F172A';
+      printHeadingColor = '#1E293B';
+      printFont = "system-ui, -apple-system, sans-serif";
+    }
+
     const printWindow = window.open('', '_blank', 'width=850,height=900');
     if (printWindow) {
       printWindow.document.write(`
@@ -58,82 +65,76 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
             <style>
               @page {
                 size: A4 portrait;
-                margin: 20mm;
+                margin: 15mm;
               }
               body {
                 margin: 0;
                 padding: 0;
-                font-family: 'Georgia', 'Times New Roman', serif;
+                font-family: ${printFont};
                 background: white;
-                color: #2D3748;
+                color: ${printTextColor};
               }
               .letter-card {
-                max-width: 650px;
-                margin: 0 auto;
-                padding: 40px;
-                border: 2px solid #FBCFE8;
-                border-radius: 20px;
-                background: ${
-                  paperStyle === 'vintage'
-                    ? '#FFFBEB'
-                    : paperStyle === 'romantic'
-                    ? '#FFF5F7'
-                    : '#FFFFFF'
-                };
+                max-width: 680px;
+                margin: 20px auto;
+                padding: 45px 50px;
+                border: ${printBorder};
+                border-radius: ${paperStyle === 'minimal' ? '8px' : '24px'};
+                background: ${printBg};
                 box-shadow: none;
                 position: relative;
               }
               .heart-icon {
                 text-align: center;
-                font-size: 28px;
+                font-size: 32px;
                 margin-bottom: 12px;
-                color: #E11D48;
               }
               h1 {
                 text-align: center;
-                font-size: 24px;
-                color: #BE185D;
+                font-size: 26px;
+                color: ${printHeadingColor};
                 margin-bottom: 24px;
-                font-weight: bold;
+                font-weight: 900;
+                letter-spacing: ${paperStyle === 'minimal' ? '1px' : 'normal'};
               }
               .salute {
                 font-size: 16px;
                 font-weight: bold;
-                color: #9D174D;
-                margin-bottom: 16px;
+                color: ${printHeadingColor};
+                margin-bottom: 18px;
               }
               .content {
                 font-size: 15px;
-                line-height: 1.8;
+                line-height: 1.9;
                 white-space: pre-line;
                 text-align: justify;
-                color: #374151;
+                color: ${printTextColor};
               }
               .signature {
                 margin-top: 40px;
                 text-align: right;
                 font-size: 16px;
                 font-style: italic;
-                color: #BE185D;
+                color: ${printHeadingColor};
               }
               .footer-stamp {
                 text-align: center;
-                margin-top: 30px;
+                margin-top: 35px;
                 font-size: 11px;
-                color: #9CA3AF;
-                border-top: 1px dashed #FBCFE8;
-                padding-top: 10px;
+                opacity: 0.6;
+                border-top: 1px dashed rgba(0,0,0,0.15);
+                padding-top: 12px;
               }
             </style>
           </head>
           <body>
             <div class="letter-card">
-              <div class="heart-icon">💖</div>
+              <div class="heart-icon">${paperStyle === 'vintage' ? '📜' : paperStyle === 'minimal' ? '🖤' : '💖'}</div>
               <h1>${title}</h1>
               <div class="salute">Para: ${toName}</div>
               <div class="content">${letterBody}</div>
               <div class="signature">Con todo mi amor,<br/><strong>${fromName}</strong> ✨</div>
-              <div class="footer-stamp">Shariel 💕 • Hecho con amor</div>
+              <div class="footer-stamp">Shariel 💕 • Hecho con todo mi amor</div>
             </div>
             <script>
               window.onload = function() {
@@ -181,29 +182,6 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
             <span>Personalizar Carta</span>
           </h3>
 
-          {/* Plantillas Rápidas */}
-          <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1">
-              Plantillas de inspiración:
-            </label>
-            <div className="flex gap-2 flex-wrap">
-              {TEMPLATES.map((tmpl, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setTitle(tmpl.title);
-                    setLetterBody(tmpl.body);
-                  }}
-                  className="text-xs px-2.5 py-1 bg-pink-50 hover:bg-pink-100 text-pink-700 font-semibold rounded-full border border-pink-200 transition"
-                >
-                  {tmpl.title}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-xs font-bold text-gray-600 block mb-1">Para:</label>
@@ -238,7 +216,7 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
           <div>
             <label className="text-xs font-bold text-gray-600 block mb-1">Contenido de la Carta:</label>
             <textarea
-              rows={8}
+              rows={9}
               value={letterBody}
               onChange={(e) => setLetterBody(e.target.value)}
               placeholder="Escribe aquí tus sentimientos más bonitos..."
@@ -246,30 +224,62 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
             />
           </div>
 
+          {/* Selector de estilos mucho más visual y contrastante */}
           <div>
-            <label className="text-xs font-bold text-gray-600 block mb-1.5">Estilo de Hoja:</label>
+            <label className="text-xs font-bold text-gray-700 block mb-2">
+              Estilo de Hoja:
+            </label>
             <div className="grid grid-cols-3 gap-2">
-              {[
-                { id: 'romantic', label: 'Romántico 🌸', bg: 'bg-rose-50' },
-                { id: 'vintage', label: 'Vintage 📜', bg: 'bg-amber-50' },
-                { id: 'minimal', label: 'Blanco Puro 🤍', bg: 'bg-white' },
-              ].map((style) => (
-                <button
-                  key={style.id}
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setPaperStyle(style.id as any);
-                  }}
-                  className={`text-[11px] font-bold p-2 rounded-xl border transition ${
-                    paperStyle === style.id
-                      ? 'border-rose-500 bg-rose-100/70 text-rose-700 shadow-sm'
-                      : 'border-gray-200 hover:bg-gray-50 text-gray-600'
-                  }`}
-                >
-                  {style.label}
-                </button>
-              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setPaperStyle('romantic');
+                }}
+                className={`flex flex-col items-center gap-1 p-2.5 rounded-2xl border-2 transition text-center cursor-pointer ${
+                  paperStyle === 'romantic'
+                    ? 'border-pink-500 bg-gradient-to-br from-pink-100 to-rose-200 text-rose-800 font-extrabold shadow-md scale-102 ring-2 ring-pink-300'
+                    : 'border-pink-200 bg-rose-50/70 hover:bg-rose-100/60 text-gray-600'
+                }`}
+              >
+                <span className="text-lg">🌸</span>
+                <span className="text-[11px] font-bold">Romántico</span>
+                <span className="text-[9px] opacity-75">Rosa pastel</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setPaperStyle('vintage');
+                }}
+                className={`flex flex-col items-center gap-1 p-2.5 rounded-2xl border-2 transition text-center cursor-pointer ${
+                  paperStyle === 'vintage'
+                    ? 'border-amber-600 bg-gradient-to-br from-amber-100 to-amber-200 text-amber-950 font-extrabold shadow-md scale-102 ring-2 ring-amber-400'
+                    : 'border-amber-200 bg-amber-50/70 hover:bg-amber-100/60 text-gray-600'
+                }`}
+              >
+                <span className="text-lg">📜</span>
+                <span className="text-[11px] font-bold">Vintage</span>
+                <span className="text-[9px] opacity-75">Pergamino oro</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setPaperStyle('minimal');
+                }}
+                className={`flex flex-col items-center gap-1 p-2.5 rounded-2xl border-2 transition text-center cursor-pointer ${
+                  paperStyle === 'minimal'
+                    ? 'border-slate-800 bg-gradient-to-br from-slate-100 to-slate-200 text-slate-900 font-extrabold shadow-md scale-102 ring-2 ring-slate-400'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 text-gray-600'
+                }`}
+              >
+                <span className="text-lg">🤍</span>
+                <span className="text-[11px] font-bold">Minimal</span>
+                <span className="text-[9px] opacity-75">Blanco puro</span>
+              </button>
             </div>
           </div>
 
@@ -293,53 +303,114 @@ export function CustomLetterBuilder({ recipientName }: CustomLetterBuilderProps)
           </div>
         </div>
 
-        {/* Live Preview Card (7 cols) */}
+        {/* Live Preview Card (7 cols) - Distinct visual themes */}
         <div className="lg:col-span-7">
           <div className="text-xs font-bold text-gray-500 mb-2 flex items-center gap-1.5 px-2">
             <span>Vista previa en vivo:</span>
+            <span className="text-rose-500 font-semibold">
+              ({paperStyle === 'vintage' ? 'Estilo Pergamino Antiguo' : paperStyle === 'romantic' ? 'Estilo Romántico Floral' : 'Estilo Moderno Minimalista'})
+            </span>
           </div>
 
           <div
             ref={printRef}
-            className={`w-full min-h-[460px] rounded-3xl p-8 sm:p-10 shadow-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
+            className={`w-full min-h-[490px] rounded-3xl p-8 sm:p-10 shadow-2xl transition-all duration-300 relative overflow-hidden flex flex-col justify-between ${
               paperStyle === 'vintage'
-                ? 'bg-amber-50/90 border-amber-200/80 text-amber-950'
+                ? 'bg-[#FBF2D5] border-8 border-double border-[#B45309] text-[#451A03] shadow-amber-900/20'
                 : paperStyle === 'romantic'
-                ? 'bg-gradient-to-b from-rose-50/90 to-pink-50/90 border-pink-200 text-gray-800'
-                : 'bg-white border-gray-200 text-gray-800'
+                ? 'bg-gradient-to-b from-[#FFF0F5] to-[#FFE4E6] border-4 border-dashed border-[#FB7185] text-[#881337] shadow-pink-500/20'
+                : 'bg-white border-2 border-slate-200 text-slate-800 shadow-slate-300/40'
             }`}
           >
-            {/* Watermark Heart */}
-            <div className="absolute top-4 right-4 text-pink-200/30 pointer-events-none">
-              <Heart className="w-36 h-36 fill-current" />
-            </div>
+            {/* Theme Watermarks & Ornaments */}
+            {paperStyle === 'vintage' && (
+              <>
+                <div className="absolute top-2 left-2 text-2xl text-amber-700/40 select-none">❧</div>
+                <div className="absolute top-2 right-2 text-2xl text-amber-700/40 select-none">❧</div>
+                <div className="absolute bottom-2 left-2 text-2xl text-amber-700/40 select-none">❧</div>
+                <div className="absolute bottom-2 right-2 text-2xl text-amber-700/40 select-none">❧</div>
+                <div className="absolute inset-0 bg-[radial-gradient(#92400e_1px,transparent_1px)] [background-size:16px_16px] opacity-5 pointer-events-none" />
+              </>
+            )}
 
-            <div>
+            {paperStyle === 'romantic' && (
+              <div className="absolute top-4 right-4 text-pink-300/40 pointer-events-none">
+                <Heart className="w-40 h-40 fill-current" />
+              </div>
+            )}
+
+            {paperStyle === 'minimal' && (
+              <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-slate-400 via-rose-400 to-slate-400" />
+            )}
+
+            <div className="relative z-10">
               {/* Header */}
               <div className="text-center mb-6">
-                <div className="w-10 h-10 mx-auto rounded-full bg-rose-500 text-white flex items-center justify-center shadow-md mb-2">
-                  <Heart className="w-5 h-5 fill-white" />
+                <div
+                  className={`w-12 h-12 mx-auto rounded-full flex items-center justify-center shadow-md mb-2 ${
+                    paperStyle === 'vintage'
+                      ? 'bg-amber-800 text-amber-100 border-2 border-amber-500'
+                      : paperStyle === 'romantic'
+                      ? 'bg-gradient-to-tr from-rose-500 to-pink-500 text-white border-2 border-white'
+                      : 'bg-slate-900 text-white'
+                  }`}
+                >
+                  {paperStyle === 'vintage' ? '📜' : paperStyle === 'minimal' ? '🖤' : <Heart className="w-6 h-6 fill-white" />}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-rose-600 font-serif">
+
+                <h3
+                  className={`text-2xl font-black ${
+                    paperStyle === 'vintage'
+                      ? 'font-serif text-[#78350F] tracking-wide'
+                      : paperStyle === 'romantic'
+                      ? 'font-serif text-[#BE123C]'
+                      : 'font-sans text-slate-900 tracking-tight'
+                  }`}
+                >
                   {title || 'Carta de Amor'}
                 </h3>
-                <div className="text-xs font-bold text-rose-700/80 mt-1">
+
+                <div
+                  className={`text-xs font-bold mt-1 ${
+                    paperStyle === 'vintage'
+                      ? 'text-[#92400E]'
+                      : paperStyle === 'romantic'
+                      ? 'text-rose-600'
+                      : 'text-slate-500 uppercase tracking-wider'
+                  }`}
+                >
                   Para: <span className="underline decoration-pink-300">{toName}</span>
                 </div>
               </div>
 
               {/* Body */}
-              <div className="font-serif text-sm sm:text-base leading-relaxed whitespace-pre-line text-gray-700 bg-white/40 p-4 sm:p-6 rounded-2xl border border-pink-100/60 shadow-xs">
+              <div
+                className={`p-5 sm:p-7 rounded-2xl text-sm sm:text-base leading-relaxed whitespace-pre-line shadow-xs ${
+                  paperStyle === 'vintage'
+                    ? 'font-serif bg-[#FDE68A]/30 border border-[#F59E0B]/40 text-[#451A03]'
+                    : paperStyle === 'romantic'
+                    ? 'font-serif bg-white/70 border border-pink-200 text-[#881337]'
+                    : 'font-sans bg-slate-50 border border-slate-200 text-slate-800'
+                }`}
+              >
                 {letterBody || 'Tu carta aparecerá aquí...'}
               </div>
             </div>
 
             {/* Signature & Stamp */}
-            <div className="mt-8 pt-4 border-t border-pink-200/60 flex items-center justify-between text-xs text-rose-600 font-serif">
-              <span className="italic text-gray-400">Shariel 💕</span>
+            <div
+              className={`relative z-10 mt-8 pt-4 border-t flex items-center justify-between text-xs ${
+                paperStyle === 'vintage'
+                  ? 'border-amber-400/60 text-[#78350F] font-serif'
+                  : paperStyle === 'romantic'
+                  ? 'border-pink-300/80 text-rose-600 font-serif'
+                  : 'border-slate-200 text-slate-600 font-sans'
+              }`}
+            >
+              <span className="italic font-bold">Shariel 💕</span>
               <div className="text-right">
-                <span className="block text-gray-500 italic">Con todo mi amor,</span>
-                <span className="font-bold text-rose-700 text-sm">{fromName} ✨</span>
+                <span className="block italic opacity-80">Con todo mi amor,</span>
+                <span className="font-extrabold text-sm">{fromName} ✨</span>
               </div>
             </div>
           </div>

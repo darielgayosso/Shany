@@ -135,10 +135,10 @@ export function HeartLanguagesAnimation() {
           <span>Amor Sin Fronteras</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-black bg-gradient-to-r from-pink-600 via-rose-500 to-red-500 bg-clip-text text-transparent">
-          El Corazón Multilingüe 💖
+          Corazón Multilingüe 💖
         </h2>
-        <p className="text-sm text-pink-800/80 mt-2 max-w-lg mx-auto">
-          El amor hacia ti no cabe en un solo idioma. Mira cómo cada "Te Amo" del planeta va construyendo nuestro corazón latiente.
+        <p className="text-sm text-pink-800/80 mt-2 max-w-lg mx-auto font-medium">
+          Te amo en todos los idiomas
         </p>
       </div>
 
