@@ -64,8 +64,6 @@ const LOVE_PHRASES: LovePhrase[] = [
 ];
 
 // Parametric Heart Curve Formula
-// x = 16 * sin^3(t)
-// y = -(13 * cos(t) - 5 * cos(2t) - 2 * cos(3t) - cos(4t))
 function getHeartCoordinates(totalPoints: number, radius = 14) {
   const points = [];
   for (let i = 0; i < totalPoints; i++) {
@@ -97,7 +95,6 @@ export function HeartLanguagesAnimation() {
     const timer = setInterval(() => {
       setRevealedCount((prev) => {
         if (prev >= totalPoints) {
-          // Completed full heart formation
           confetti({
             particleCount: 100,
             spread: 90,
@@ -281,8 +278,8 @@ export function HeartLanguagesAnimation() {
 
       {/* Grid of All Phrases */}
       <div className="w-full mt-8 bg-white/80 backdrop-blur-md rounded-3xl p-6 border border-pink-100 shadow-xl">
-        <h4 className="text-xs font-extrabold text-gray-500 uppercase tracking-wider mb-4 text-center">
-          Explora los {totalPoints} idiomas de amor:
+        <h4 className="text-xs font-extrabold text-gray-600 uppercase tracking-wider mb-4 text-center">
+          Los 48 idiomas de Amor
         </h4>
         <div className="flex flex-wrap gap-2 justify-center max-h-56 overflow-y-auto p-2 scrollbar-thin">
           {LOVE_PHRASES.map((item, idx) => (
